@@ -1,0 +1,77 @@
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header"><h5 class="card-title">Leave Balance</h5></div>
+      <div class="card-body">
+        <p>Annual remaining: <strong>{{balance.remainingAnnual || 0}}</strong></p>
+        <p>Sick remaining: <strong>{{balance.remainingSick || 0}}</strong></p>
+        <p>Casual remaining: <strong>{{balance.remainingCasual || 0}}</strong></p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h5 class="card-title">Request Leave</h5></div>
+      <div class="card-body">
+        <div class="form-group">
+          <label>Type</label>
+          <select class="form-control" [(ngModel)]="form.leaveType">
+            <option>ANNUAL</option>
+            <option>SICK</option>
+            <option>CASUAL</option>
+            <option>UNPAID</option>
+            <option>COMP-OFF</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Start</label>
+          <input type="date" class="form-control" [(ngModel)]="form.startDate" />
+        </div>
+        <div class="form-group">
+          <label>End</label>
+          <input type="date" class="form-control" [(ngModel)]="form.endDate" />
+        </div>
+        <div class="form-group">
+          <label>Days</label>
+          <input type="number" class="form-control" [(ngModel)]="form.days" />
+        </div>
+        <div class="form-group">
+          <label>Reason</label>
+          <textarea class="form-control" [(ngModel)]="form.reason"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" (click)="submit()">Submit</button>
+        <p class="text-muted mt-2" *ngIf="message">{{message}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header"><h5 class="card-title">Leave Requests</h5></div>
+      <div class="card-body table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Type</th>
+              <th>Dates</th>
+              <th>Days</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let leave of leaves">
+              <td>{{leave.employeeEmail}}</td>
+              <td>{{leave.leaveType}}</td>
+              <td>{{leave.startDate}} → {{leave.endDate}}</td>
+              <td>{{leave.days}}</td>
+              <td>{{leave.status}}</td>
+              <td>
+                <button class="btn btn-sm btn-success" *ngIf="leave.status === 'PENDING'" (click)="review(leave.id, 'APPROVED')">Approve</button>
+                <button class="btn btn-sm btn-danger" *ngIf="leave.status === 'PENDING'" (click)="review(leave.id, 'REJECTED')">Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
