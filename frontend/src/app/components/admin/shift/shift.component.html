@@ -1,0 +1,50 @@
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header"><h5 class="card-title">Create Shift</h5></div>
+      <div class="card-body">
+        <div class="form-group"><label>Name</label><input class="form-control" [(ngModel)]="form.name" /></div>
+        <div class="form-group"><label>Code</label><input class="form-control" [(ngModel)]="form.code" /></div>
+        <div class="form-group"><label>Start</label><input type="time" class="form-control" [(ngModel)]="form.startTime" /></div>
+        <div class="form-group"><label>End</label><input type="time" class="form-control" [(ngModel)]="form.endTime" /></div>
+        <div class="form-group"><label>Grace (min)</label><input type="number" class="form-control" [(ngModel)]="form.graceMinutes" /></div>
+        <div class="form-check mb-3">
+          <label class="form-check-label">
+            <input class="form-check-input" type="checkbox" [(ngModel)]="form.isNightShift" /> Night shift
+          </label>
+        </div>
+        <button class="btn btn-primary btn-block" (click)="create()">Save Shift</button>
+        <p class="text-muted mt-2" *ngIf="message">{{message}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card mb-3">
+      <div class="card-header"><h5 class="card-title">Shift Catalog</h5></div>
+      <div class="card-body table-responsive">
+        <table class="table table-bordered">
+          <thead><tr><th>Name</th><th>Code</th><th>Window</th><th>Grace</th><th>Night</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let s of shifts">
+              <td>{{s.name}}</td><td>{{s.code}}</td><td>{{s.startTime}} - {{s.endTime}}</td>
+              <td>{{s.graceMinutes}}</td><td>{{s.isNightShift ? 'Yes' : 'No'}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h5 class="card-title">Assignments</h5></div>
+      <div class="card-body table-responsive">
+        <table class="table table-bordered">
+          <thead><tr><th>Employee</th><th>Shift</th><th>From</th><th>To</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let a of assignments">
+              <td>{{a.employeeId}}</td><td>{{a.shiftName}}</td><td>{{a.effectiveFrom}}</td><td>{{a.effectiveTo || '-'}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
