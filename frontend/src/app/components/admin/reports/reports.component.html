@@ -1,0 +1,50 @@
+<div class="card">
+  <div class="card-header"><h5 class="card-title">Attendance Reports</h5></div>
+  <div class="card-body">
+    <div class="form-row">
+      <div class="form-group col-md-3">
+        <label>From</label>
+        <input type="date" class="form-control" [(ngModel)]="fromDate" />
+      </div>
+      <div class="form-group col-md-3">
+        <label>To</label>
+        <input type="date" class="form-control" [(ngModel)]="toDate" />
+      </div>
+      <div class="form-group col-md-3 align-self-end">
+        <button class="btn btn-primary" (click)="load()">Generate</button>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-3" *ngFor="let key of statusKeys()">
+        <div class="border rounded p-3 mb-2">
+          <div class="text-muted">{{key}}</div>
+          <h4>{{report.statusBreakdown[key]}}</h4>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="border rounded p-3 mb-2">
+          <div class="text-muted">Approved Leaves</div>
+          <h4>{{report.approvedLeaves || 0}}</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr><th>Employee</th><th>Email</th><th>Present Days</th><th>Late Days</th><th>Total Hours</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of report.employees">
+            <td>{{row.name || '-'}}</td>
+            <td>{{row.email}}</td>
+            <td>{{row.presentDays}}</td>
+            <td>{{row.lateDays}}</td>
+            <td>{{row.totalHours}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
