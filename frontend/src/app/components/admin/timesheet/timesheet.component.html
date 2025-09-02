@@ -1,0 +1,34 @@
+<div class="card">
+  <div class="card-header"><h5 class="card-title">Monthly Timesheet</h5></div>
+  <div class="card-body">
+    <div class="form-row">
+      <div class="form-group col-md-3">
+        <label>Month</label>
+        <input type="month" class="form-control" [(ngModel)]="month" />
+      </div>
+      <div class="form-group col-md-3 align-self-end">
+        <button class="btn btn-primary" (click)="load()">Load</button>
+      </div>
+    </div>
+    <p *ngIf="message" class="text-muted">{{message}}</p>
+    <p>Total hours: <strong>{{timesheet.totalHours || 0}}</strong> | Working days: <strong>{{timesheet.workingDays || 0}}</strong></p>
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr><th>Date</th><th>In</th><th>Out</th><th>Status</th><th>Mode</th><th>Hours</th><th>Face</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of timesheet.entries">
+            <td>{{row.date}}</td>
+            <td>{{row.checkIn}}</td>
+            <td>{{row.checkOut}}</td>
+            <td>{{row.status}}</td>
+            <td>{{row.workMode}}</td>
+            <td>{{row.hours}}</td>
+            <td>{{row.faceVerified ? 'Yes' : 'No'}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
