@@ -1,0 +1,19 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between">
+    <h5 class="card-title mb-0">Notifications</h5>
+    <button class="btn btn-sm btn-outline-secondary" (click)="refresh()">Refresh</button>
+  </div>
+  <div class="card-body">
+    <div class="list-group">
+      <div class="list-group-item" *ngFor="let n of notifications" [class.list-group-item-light]="n.isRead">
+        <div class="d-flex w-100 justify-content-between">
+          <h6 class="mb-1">{{n.title}} <small class="text-muted">({{n.category}})</small></h6>
+          <small>{{n.createdAt}}</small>
+        </div>
+        <p class="mb-1">{{n.message}}</p>
+        <button class="btn btn-sm btn-link p-0" *ngIf="!n.isRead" (click)="markRead(n.id)">Mark as read</button>
+      </div>
+      <div class="text-muted" *ngIf="!notifications.length">No notifications yet.</div>
+    </div>
+  </div>
+</div>
