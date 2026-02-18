@@ -1,0 +1,59 @@
+<div class="row">
+  <div class="col-lg-3 col-md-6">
+    <div class="card card-stats">
+      <div class="card-body">
+        <p class="card-category">Employees</p>
+        <h3 class="card-title">{{employeeCount}}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="card card-stats">
+      <div class="card-body">
+        <p class="card-category">Present (MTD)</p>
+        <h3 class="card-title text-success">{{summary.present || 0}}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="card card-stats">
+      <div class="card-body">
+        <p class="card-category">Pending Leaves</p>
+        <h3 class="card-title text-warning">{{pendingLeaves}}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="card card-stats">
+      <div class="card-body">
+        <p class="card-category">Avg Hours</p>
+        <h3 class="card-title text-info">{{summary.averageHours || 0}}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header"><h5 class="card-title">Workplace Topics Covered</h5></div>
+      <div class="card-body">
+        <ul class="mb-0">
+          <li *ngFor="let topic of topics">{{topic}}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header"><h5 class="card-title">Upcoming Holidays</h5></div>
+      <div class="card-body">
+        <div *ngFor="let h of upcomingHolidays" class="mb-2">
+          <strong>{{h.date}}</strong> — {{h.name}}
+          <div class="text-muted">{{h.holidayType}} / {{h.region}}</div>
+        </div>
+        <div class="text-muted" *ngIf="!upcomingHolidays.length">No upcoming holidays configured.</div>
+      </div>
+    </div>
+  </div>
+</div>
